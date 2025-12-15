@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ronvik - Software Engineer & Full-Stack Developer | Building scalable web applications and innovative software solutions">
+    <meta name="keywords" content="software engineering, web development, full-stack developer, portfolio, software engineer, backend developer, frontend developer">
+    <meta name="author" content="Ronvik">
+    <title>Ronvik | Software Engineer & Full-Stack Developer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Socket.IO for real-time notifications -->
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="#home">Portfolio</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="greeting">Hello, I'm</span>
+                    <span class="name">Ronvik</span>
+                </h1>
+                <p class="hero-subtitle">Software Engineer & Full-Stack Developer</p>
+                <p class="hero-description">
+                    A passionate software engineer specializing in building scalable web applications 
+                    and robust backend systems. I design and develop full-stack solutions with a focus 
+                    on performance, maintainability, and user experience. With expertise in modern 
+                    frameworks and cloud technologies, I transform complex requirements into elegant 
+                    software solutions.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about" aria-label="Scroll to about section">
+                <span></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm a Software Engineer with a Bachelor's degree in Software Engineering from 
+                        The University of Dodoma, graduating in July 2026. My academic foundation, combined 
+                        with hands-on experience in building production-ready applications, has equipped me 
+                        with both theoretical knowledge and practical expertise in modern software development.
+                    </p>
+                    <p>
+                        My expertise spans <strong>full-stack development</strong>, where I architect and 
+                        build scalable applications from the ground up. I specialize in <strong>backend 
+                        development</strong> using Spring Boot, .NET, and Node.js, creating robust RESTful 
+                        APIs and microservices. On the frontend, I craft intuitive user interfaces with 
+                        React and modern JavaScript frameworks, ensuring seamless user experiences.
+                    </p>
+                    <p>
+                        I'm particularly passionate about <strong>system design</strong> and <strong>software 
+                        architecture</strong>, focusing on building maintainable, scalable solutions that 
+                        can grow with business needs. My experience includes working with various databases 
+                        (PostgreSQL, MySQL, MongoDB), implementing authentication systems, and deploying 
+                        applications to cloud platforms.
+                    </p>
+                    <p>
+                        Currently, I'm working on professional projects including a business management 
+                        system for GGS Company, where I apply best practices in software engineering to 
+                        deliver high-quality solutions. I believe in writing clean, testable code and 
+                        following agile development methodologies to ensure project success.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Programming Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">Java</div>
+                        <div class="skill-item">C#</div>
+                        <div class="skill-item">JavaScript</div>
+                        <div class="skill-item">PHP</div>
+                        <div class="skill-item">Python</div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Frameworks & Tools</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">Spring Boot</div>
+                        <div class="skill-item">Laravel</div>
+                        <div class="skill-item">.NET</div>
+                        <div class="skill-item">React</div>
+                        <div class="skill-item">Node.js</div>
+                        <div class="skill-item">Git</div>
+                        <div class="skill-item">Docker</div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Databases</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">MySQL</div>
+                        <div class="skill-item">PostgreSQL</div>
+                        <div class="skill-item">MongoDB</div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Other Technologies</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">REST APIs</div>
+                        <div class="skill-item">Authentication</div>
+                        <div class="skill-item">Version Control</div>
+                        <div class="skill-item">Testing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1: GGS Business Management System -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">GGS Business Management System</h3>
+                        <span class="project-badge">Active Project</span>
+                    </div>
+                    <p class="project-description">
+                        A comprehensive business management platform developed for GGS Company to streamline 
+                        operations, manage resources, and enhance productivity. The system includes modules 
+                        for inventory management, customer relationship management, reporting, and analytics. 
+                        Built with modern web technologies to ensure scalability and maintainability for 
+                        growing business needs.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">REST API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://ggsb.ct.ws" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                            Live Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: E-Commerce Platform -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">E-Commerce Platform</h3>
+                    </div>
+                    <p class="project-description">
+                        A production-ready e-commerce platform featuring a complete shopping experience with 
+                        user authentication, product catalog management, shopping cart functionality, and 
+                        secure payment processing. The system handles high traffic volumes through optimized 
+                        database queries, caching strategies, and efficient API design. Includes admin 
+                        dashboard for inventory and order management.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">Redis</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ronvik4/ecommerce-platform" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Task Management API -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Task Management API</h3>
+                    </div>
+                    <p class="project-description">
+                        A robust RESTful API for task and project management with role-based access control, 
+                        team collaboration features, and real-time notification system. The API supports 
+                        complex project hierarchies, task dependencies, and user assignment workflows. 
+                        Includes comprehensive Swagger documentation, automated unit and integration tests, 
+                        and follows RESTful best practices for scalability and maintainability.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">.NET Core</span>
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Swagger</span>
+                        <span class="tech-tag">JWT</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ronvik4/task-management-api" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Social Media Dashboard -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Social Media Analytics Dashboard</h3>
+                    </div>
+                    <p class="project-description">
+                        A comprehensive dashboard application for managing multiple social media accounts 
+                        with unified analytics, content scheduling, and performance tracking. The platform 
+                        integrates with major social media APIs to provide real-time metrics, engagement 
+                        analytics, and automated posting capabilities. Features interactive data 
+                        visualizations, custom reporting, and team collaboration tools for marketing teams.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Express</span>
+                        <span class="tech-tag">Chart.js</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ronvik4/social-dashboard" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Mobile Expense Tracker -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Mobile Expense Tracker</h3>
+                    </div>
+                    <p class="project-description">
+                        A cross-platform mobile application for personal finance management with intuitive 
+                        expense tracking, category-based budgeting, and comprehensive financial reporting. 
+                        Users can set monthly budgets, track spending across multiple categories, view 
+                        detailed analytics with charts and graphs, and export reports. Features offline 
+                        capability with data synchronization when online, ensuring seamless user experience.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">AsyncStorage</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ronvik4/expense-tracker" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 6: Real-Time Chat Application -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Real-Time Chat Application</h3>
+                    </div>
+                    <p class="project-description">
+                        A modern web-based messaging application with instant real-time communication 
+                        capabilities. Features include one-on-one and group chat rooms, user presence 
+                        indicators (online/offline status), typing indicators, file and image sharing, 
+                        message history, and notification system. Built with WebSocket technology for 
+                        low-latency messaging and scalable architecture to support multiple concurrent users.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Socket.io</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Express</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ronvik4/chat-app" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 7: Data Analytics Dashboard -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Data Analytics Dashboard</h3>
+                    </div>
+                    <p class="project-description">
+                        An interactive business intelligence dashboard for data visualization and analysis 
+                        with support for multiple data sources. Features include customizable chart types 
+                        (line, bar, pie, scatter plots), advanced filtering and date range selection, 
+                        data export to CSV/Excel, and real-time data updates. The system efficiently 
+                        processes large datasets using optimized SQL queries, pagination, and caching 
+                        strategies to ensure fast response times even with millions of records.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">D3.js</span>
+                        <span class="tech-tag">Pandas</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Ronvik4/analytics-dashboard" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-content">
+                <div class="education-card">
+                    <div class="education-header">
+                        <h3 class="education-degree">Bachelor of Science in Software Engineering</h3>
+                        <span class="education-year">Expected: 2026</span>
+                    </div>
+                    <p class="education-institution">The University of Dodoma</p>
+                    <div class="education-details">
+                        <h4>Relevant Coursework:</h4>
+                        <ul class="coursework-list">
+                            <li>Software Engineering Principles</li>
+                            <li>Database Systems</li>
+                            <li>Web Application Development</li>
+                            <li>Mobile Application Development</li>
+                            <li>System Design & Architecture</li>
+                            <li>Data Structures & Algorithms</li>
+                            <li>Software Testing & Quality Assurance</li>
+                            <li>Distributed Systems</li>
+                        </ul>
+                    </div>
+                    <div class="education-details">
+                        <h4>Academic Projects:</h4>
+                        <ul class="coursework-list">
+                            <li>Capstone Project: Enterprise-level application with microservices architecture</li>
+                            <li>Database Design: Designed and implemented a normalized database for a library management system</li>
+                            <li>Web Development: Built a full-stack application with authentication and authorization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p class="contact-description">
+                        I'm always open to discussing new opportunities, interesting projects, 
+                        or just having a conversation about software development. Feel free to 
+                        reach out through any of the channels below.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <a href="mailto:ronvik95@gmail.com">Email</a>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            <a href="https://github.com/Ronvik4" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <a href="https://linkedin.com/in/ronvik" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Ronvik. All rights reserved.</p>
+            <p class="footer-note">Built with HTML, CSS, and JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
