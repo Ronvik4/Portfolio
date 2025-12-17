@@ -6,6 +6,97 @@
 (function() {
     'use strict';
 
+    // Mark JS as enabled (used for CSS-driven animations without breaking no-JS)
+    document.documentElement.classList.add('js');
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isAdminView = new URLSearchParams(window.location.search).get('admin') === '1';
+
+    // ============================================
+    // Toast Notifications (lightweight)
+    // ============================================
+    let toastRegion = null;
+
+    function ensureToastRegion() {
+        if (toastRegion) return toastRegion;
+        toastRegion = document.createElement('div');
+        toastRegion.className = 'toast-region';
+        toastRegion.setAttribute('aria-live', 'polite');
+        toastRegion.setAttribute('aria-relevant', 'additions');
+        document.body.appendChild(toastRegion);
+        return toastRegion;
+    }
+
+    function showNotification(message, title = 'Notification') {
+        const region = ensureToastRegion();
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `
+            <div class="toast__title">${escapeHtml(title)}</div>
+            <div class="toast__message">${escapeHtml(message)}</div>
+        `;
+        region.appendChild(toast);
+
+        // Auto dismiss
+        const ttl = 4200;
+        setTimeout(() => {
+            toast.classList.add('is-hiding');
+            setTimeout(() => toast.remove(), 280);
+        }, ttl);
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+    // ============================================
+    // Hero Name Animation (letter-by-letter)
+    // ============================================
+    function splitHeroName() {
+        const nameEl = document.getElementById('heroName') || document.querySelector('.name');
+        if (!nameEl) return;
+        if (nameEl.dataset.split === 'true') return;
+
+        const fullName = (nameEl.textContent || '').trim();
+        if (!fullName) return;
+
+        nameEl.dataset.split = 'true';
+        nameEl.setAttribute('aria-label', fullName);
+        nameEl.setAttribute('role', 'text');
+
+        // Clear existing content
+        nameEl.textContent = '';
+
+        // Provide a single readable string for screen readers
+        const sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = fullName;
+        nameEl.appendChild(sr);
+
+        // Create animated characters
+        Array.from(fullName).forEach((ch, i) => {
+            const span = document.createElement('span');
+            span.className = 'name__char';
+            span.style.setProperty('--i', i);
+            span.textContent = ch === ' ' ? '\u00A0' : ch;
+            span.setAttribute('aria-hidden', 'true');
+            nameEl.appendChild(span);
+        });
+    }
+
+    function animateHeroIntro() {
+        const hero = document.querySelector('.hero');
+        if (!hero) return;
+        if (prefersReducedMotion) return;
+        // Trigger before first paint (script is loaded at end of body)
+        hero.classList.add('is-animated');
+    }
+
     // ============================================
     // Navigation Toggle (Mobile)
     // ============================================
@@ -132,10 +223,9 @@
             
             socket.on('new-message', (notification) => {
                 console.log('New message received:', notification);
-                // You can add a notification display here
-                // For example, show a toast notification
-                if (typeof showNotification === 'function') {
-                    showNotification(`New message from ${notification.name}`);
+                // Only show real-time toasts in admin view to avoid distracting visitors
+                if (isAdminView) {
+                    showNotification(`New message from ${notification.name}`, 'New Contact');
                 }
             });
             
@@ -203,6 +293,7 @@
             .then(data => {
                 if (data.success) {
                     showFormMessage('Thank you! Your message has been sent. I\'ll get back to you soon.', 'success');
+                    showNotification('Message sent successfully. Thanks for reaching out!', 'Sent');
                     contactForm.reset();
                 } else {
                     showFormMessage(data.error || 'Failed to send message. Please try again.', 'error');
@@ -277,29 +368,51 @@
     }
 
     // ============================================
-    // Intersection Observer for Fade-in Animations
+    // Intersection Observer for Reveal Animations (staggered)
     // ============================================
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+    function initReveals() {
+        const sections = document.querySelectorAll('section');
+        const selectors = [
+            '.section-title',
+            '.about-text p',
+            '.skill-category',
+            '.project-card',
+            '.education-card',
+            '.contact-item',
+            '.contact-form'
+        ].join(', ');
 
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+        const all = [];
+
+        sections.forEach(section => {
+            const els = Array.from(section.querySelectorAll(selectors));
+            els.forEach((el, i) => {
+                el.classList.add('reveal');
+                el.style.setProperty('--reveal-delay', `${Math.min(i * 70, 420)}ms`);
+                all.push(el);
+            });
         });
-    }, observerOptions);
 
-    // Observe project cards and skill categories
-    document.querySelectorAll('.project-card, .skill-category, .education-card').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
+        if (prefersReducedMotion) {
+            all.forEach(el => el.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+        all.forEach(el => observer.observe(el));
+    }
+
+    // Kick off hero + reveals
+    splitHeroName();
+    animateHeroIntro();
+    initReveals();
 
     // ============================================
     // Scroll to Top Button (Optional Enhancement)
