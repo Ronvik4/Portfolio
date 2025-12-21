@@ -8,6 +8,7 @@
 
   // Mark JS as enabled (used for CSS-driven animations without breaking no-JS)
   document.documentElement.classList.add("js");
+  console.log("JavaScript loaded and running");
 
   const prefersReducedMotion =
     window.matchMedia &&
@@ -162,6 +163,7 @@
   let currentLang = localStorage.getItem("language") || "en";
 
   function setTheme(theme) {
+    console.log("setTheme called with:", theme);
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
     currentTheme = theme;
@@ -765,11 +767,17 @@
   const themeToggle = document.getElementById("themeToggle");
   const langToggle = document.getElementById("langToggle");
 
+  console.log("Theme toggle element:", themeToggle);
+  console.log("Theme toggle found:", !!themeToggle);
+
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
+      console.log("Theme toggle clicked");
       const newTheme = currentTheme === "light" ? "dark" : "light";
       setTheme(newTheme);
     });
+  } else {
+    console.error("Theme toggle not found!");
   }
 
   if (langToggle) {
