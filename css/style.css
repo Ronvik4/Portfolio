@@ -22,7 +22,8 @@
 
 /* Smooth theme transition */
 * {
-  transition: none; /* Disabled for testing */
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 /* Dark Mode Variables */
@@ -32,7 +33,7 @@ html[data-theme="dark"] {
   --secondary-color: #94a3b8;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --bg-primary: #ff0000; /* Red for testing */
+  --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
   --bg-tertiary: #334155;
   --border-color: #334155;
@@ -214,6 +215,12 @@ a {
   animation: fadeInUp 0.8s ease-out 0.5s both;
   position: relative;
   z-index: 1010; /* Higher than navbar */
+}
+
+.theme-toggle,
+.lang-toggle {
+  background: none;
+  border: 2px solid var(--border-color);
   border-radius: 50px;
   padding: 0.5rem;
   cursor: pointer;

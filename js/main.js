@@ -6,11 +6,8 @@
 (function () {
   "use strict";
 
-  alert("JavaScript is loading!");
-
   // Mark JS as enabled (used for CSS-driven animations without breaking no-JS)
   document.documentElement.classList.add("js");
-  console.log("JavaScript loaded and running");
 
   const prefersReducedMotion =
     window.matchMedia &&
@@ -164,31 +161,10 @@
   let currentTheme = localStorage.getItem("theme") || "light";
   let currentLang = localStorage.getItem("language") || "en";
 
-  console.log(
-    "Initial theme from localStorage:",
-    localStorage.getItem("theme")
-  );
-  console.log("Current theme set to:", currentTheme);
-
   function setTheme(theme) {
-    alert("setTheme called with: " + theme);
-    console.log("setTheme called with:", theme);
     document.documentElement.setAttribute("data-theme", theme);
-    console.log(
-      "data-theme attribute set to:",
-      document.documentElement.getAttribute("data-theme")
-    );
     localStorage.setItem("theme", theme);
     currentTheme = theme;
-
-    // Test: directly set styles
-    if (theme === "dark") {
-      document.body.style.backgroundColor = "#ff0000"; // Red for testing
-      document.body.style.color = "#ffffff";
-    } else {
-      document.body.style.backgroundColor = "#ffffff";
-      document.body.style.color = "#000000";
-    }
 
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = themeToggle.querySelector(".theme-icon");
@@ -790,19 +766,11 @@
     const themeToggle = document.getElementById("themeToggle");
     const langToggle = document.getElementById("langToggle");
 
-    console.log("Theme toggle element:", themeToggle);
-    console.log("Theme toggle found:", !!themeToggle);
-
     if (themeToggle) {
       themeToggle.addEventListener("click", function () {
-        alert("Theme toggle clicked! Current theme: " + currentTheme);
-        console.log("Theme toggle clicked");
         const newTheme = currentTheme === "light" ? "dark" : "light";
         setTheme(newTheme);
       });
-    } else {
-      alert("Theme toggle not found!");
-      console.error("Theme toggle not found!");
     }
 
     if (langToggle) {
